@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.spec
+
+# Segredos e configurações locais
+.env
+local_settings.py
+*.pem
+*.key
+
+# Django
+db.sqlite3
+*.sqlite3
+media/
+staticfiles/
+
+# Arquivos gerados pelos exercícios
+saida/
+
+# Editores e sistema
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
