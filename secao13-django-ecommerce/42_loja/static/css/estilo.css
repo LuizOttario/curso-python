@@ -1,0 +1,52 @@
+:root {
+  --primaria: #1f6f50;
+  --escura: #14342b;
+  --perigo: #a4262c;
+  --borda: #d5ddd8;
+  --fundo: #f4f7f5;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: #1d2b26; background: var(--fundo); font: 1rem/1.6 system-ui, sans-serif; }
+img { max-width: 100%; border-radius: 8px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 2rem; background: var(--escura); }
+header a, header .link { color: #fff; }
+.logo { font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.busca { display: flex; flex: 1; max-width: 26rem; gap: .5rem; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+
+main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
+main a { color: var(--primaria); }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
+.cartao, .tabela { margin-bottom: 1.25rem; padding: 1.5rem; overflow-x: auto; background: #fff; border: 1px solid var(--borda); border-radius: 10px; }
+.grade .cartao { margin: 0; }
+.cartao h2 { margin: .5rem 0; font-size: 1.2rem; }
+.grade .cartao img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.produto { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem; }
+.preco { font-size: 1.5rem; }
+s { color: #5d6b65; font-size: .85em; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .6rem; text-align: left; border-bottom: 1px solid var(--borda); }
+
+fieldset { margin: 0 0 1.5rem; padding: 0; border: 0; }
+legend { margin-bottom: .5rem; font-size: 1.2rem; font-weight: 700; }
+.formulario div { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; }
+input, select { width: 100%; padding: .6rem; font: inherit; border: 1px solid var(--borda); border-radius: 6px; }
+
+button, .botao { display: inline-block; padding: .6rem 1.2rem; color: #fff; font: inherit; text-decoration: none; cursor: pointer; background: var(--primaria); border: 0; border-radius: 6px; }
+main .botao { color: #fff; }
+.perigo { background: var(--perigo); }
+.link { padding: 0; text-decoration: underline; background: none; }
+.paginacao { justify-content: center; margin-top: 1rem; }
+
+.errorlist { margin: .2rem 0; padding: 0; color: var(--perigo); list-style: none; }
+.helptext { font-size: .875rem; }
+.mensagem { padding: .7rem 1rem; background: #dcebf5; border-radius: 6px; }
+.mensagem.success { background: #d5efe0; }
+.mensagem.warning { background: #fbefc9; }
+.mensagem.error { background: #f8d9da; }

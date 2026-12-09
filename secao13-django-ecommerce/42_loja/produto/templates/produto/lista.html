@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+  <div class="grade">
+    {% for produto in page_obj %}
+      <article class="cartao">
+        {% if produto.imagem %}<img src="{{ produto.imagem.url }}" alt="" loading="lazy">{% endif %}
+        <h2><a href="{{ produto.get_absolute_url }}">{{ produto.nome }}</a></h2>
+        <p>{{ produto.descricao_curta }}</p>
+        <p>{% include 'parciais/preco.html' with normal=produto.preco_marketing promocional=produto.preco_marketing_promocional %}</p>
+      </article>
+    {% empty %}
+      <p>Nenhum produto encontrado.</p>
+    {% endfor %}
+  </div>
+  {% include 'parciais/paginacao.html' %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load loja_filtros %}
+<div class="tabela">
+  <table>
+    <thead>
+      <tr><th>Produto</th><th>Preço</th><th>Quantidade</th><th>Subtotal</th>{% if pode_remover %}<th></th>{% endif %}</tr>
+    </thead>
+    <tbody>
+      {% for item in itens %}
+        <tr>
+          <td><a href="{{ item.variacao.produto.get_absolute_url }}">{{ item.variacao.produto }}</a> {{ item.variacao.nome }}</td>
+          <td>{% include 'parciais/preco.html' with normal=item.variacao.preco promocional=item.variacao.preco_promocional %}</td>
+          <td>{{ item.quantidade }}</td>
+          <td>{{ item.subtotal|preco }}</td>
+          {% if pode_remover %}
+            <td>
+              <form method="post" action="{% url 'pedido:remover' item.variacao.pk %}">
+                {% csrf_token %}
+                <button class="perigo" aria-label="Remover {{ item.variacao.produto }}">Remover</button>
+              </form>
+            </td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr><th colspan="2">Total</th><th>{{ itens|quantidade_total }}</th><th>{{ itens|valor_total|preco }}</th>{% if pode_remover %}<td></td>{% endif %}</tr>
+    </tfoot>
+  </table>
+</div>

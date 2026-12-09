@@ -1,0 +1,20 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }} | Loja</title>
+  <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+  {% include 'parciais/cabecalho.html' %}
+  <main>
+    {% for mensagem in messages %}
+      <p class="mensagem {{ mensagem.tags }}" role="status">{{ mensagem }}</p>
+    {% endfor %}
+    <h1>{{ titulo }}</h1>
+    {% block conteudo %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

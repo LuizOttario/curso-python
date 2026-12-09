@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static loja_filtros %}
+
+{% block conteudo %}
+  <div class="cartao produto">
+    {% if produto.imagem %}<img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">{% endif %}
+    <div>
+      <p>{{ produto.descricao_curta }}</p>
+      {% with variacoes=produto.variacoes.all %}
+        {% if variacoes %}
+          {% with primeira=variacoes.0 %}
+            <p class="preco" aria-live="polite">
+              <s id="preco-normal"{% if not primeira.preco_promocional %} hidden{% endif %}>{{ primeira.preco|preco }}</s>
+              <strong id="preco-final">{{ primeira.preco_final|preco }}</strong>
+            </p>
+          {% endwith %}
+          <form method="post" action="{% url 'pedido:adicionar' %}">
+            {% csrf_token %}
+            <p{% if produto.tipo == 'S' %} hidden{% endif %}>
+              <label for="variacao">Escolha uma opção</label>
+              <select id="variacao" name="variacao">
+                {% for variacao in variacoes %}
+                  <option value="{{ variacao.pk }}" data-preco="{{ variacao.preco|preco }}" data-final="{{ variacao.preco_final|preco }}">{{ variacao }}{% if not variacao.estoque %} (sem estoque){% endif %}</option>
+                {% endfor %}
+              </select>
+            </p>
+            <button>Adicionar ao carrinho</button>
+          </form>
+        {% else %}
+          <p>Produto indisponível.</p>
+        {% endif %}
+      {% endwith %}
+      {{ produto.descricao_longa|linebreaks }}
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/variacao.js' %}"></script>{% endblock %}

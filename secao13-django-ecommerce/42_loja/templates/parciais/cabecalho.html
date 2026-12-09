@@ -1,0 +1,21 @@
+<header>
+  <a class="logo" href="{% url 'produto:lista' %}">Loja</a>
+  <form class="busca" role="search" action="{% url 'produto:busca' %}">
+    <input type="search" name="termo" aria-label="Buscar produtos" placeholder="Buscar produtos" value="{{ request.GET.termo }}">
+    <button>Buscar</button>
+  </form>
+  <nav aria-label="Principal">
+    <a href="{% url 'pedido:carrinho' %}">Carrinho ({{ itens_no_carrinho }})</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'pedido:lista' %}">Pedidos</a>
+      <a href="{% url 'perfil:dados' %}">{{ user.first_name|default:user.username }}</a>
+      <form method="post" action="{% url 'perfil:logout' %}">
+        {% csrf_token %}
+        <button class="link">Sair</button>
+      </form>
+    {% else %}
+      <a href="{% url 'perfil:login' %}">Entrar</a>
+      <a href="{% url 'perfil:dados' %}">Cadastrar</a>
+    {% endif %}
+  </nav>
+</header>
