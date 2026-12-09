@@ -1,0 +1,11 @@
+{
+  "editor.rulers": [88],
+  "files.trimTrailingWhitespace": true,
+  "python.analysis.extraPaths": ["./djangoapp"],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.tabSize": 4
+  },
+  "files.associations": { "**/templates/**/*.html": "django-html" },
+  "emmet.includeLanguages": { "django-html": "html" }
+}

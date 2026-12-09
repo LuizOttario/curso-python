@@ -1,0 +1,29 @@
+services:
+  djangoapp:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file: .env
+    volumes:
+      # O código do computador aparece no container sem refazer a imagem.
+      - ./djangoapp:/app/djangoapp
+      # O Nginx do servidor lê estes arquivos.
+      - ./data:/app/data
+    depends_on:
+      psql:
+        condition: service_healthy
+
+  psql:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  banco:
