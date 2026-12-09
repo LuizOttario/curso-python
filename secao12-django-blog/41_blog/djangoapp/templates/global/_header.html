@@ -1,0 +1,8 @@
+{% if site_setup.show_header %}
+  <header class="cabecalho">
+    <div class="container">
+      <p class="titulo"><a href="{% url 'blog:index' %}">{{ site_setup.title }}</a></p>
+      {% if site_setup.show_description %}<p>{{ site_setup.description }}</p>{% endif %}
+    </div>
+  </header>
+{% endif %}

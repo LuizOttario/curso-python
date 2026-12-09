@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+{% include 'global/_head.html' %}
+<body>
+  {% include 'global/_header.html' %}
+  {% include 'global/_menu.html' %}
+  <main class="container">
+    <h1>{{ page_title }}</h1>
+    {% block conteudo %}{% endblock %}
+  </main>
+  {% include 'global/_footer.html' %}
+</body>
+</html>

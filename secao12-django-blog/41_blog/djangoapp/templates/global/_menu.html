@@ -1,0 +1,22 @@
+{% if site_setup.show_menu or site_setup.show_search %}
+  <div class="menu">
+    <div class="container">
+      {% if site_setup.show_menu %}
+        <nav aria-label="Principal">
+          <a href="{% url 'blog:index' %}">Início</a>
+          {% if site_setup.pk %}
+            {% for link in site_setup.menu.all %}
+              <a href="{{ link.url_or_path }}"{% if link.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ link.text }}</a>
+            {% endfor %}
+          {% endif %}
+        </nav>
+      {% endif %}
+      {% if site_setup.show_search %}
+        <form role="search" action="{% url 'blog:search' %}">
+          <input type="search" name="search" aria-label="Buscar posts" placeholder="Buscar" value="{{ request.GET.search }}">
+          <button>Buscar</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

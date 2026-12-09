@@ -1,0 +1,8 @@
+<article class="cartao">
+  {% if post.cover %}
+    <a href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.cover.url }}" alt="" loading="lazy"></a>
+  {% endif %}
+  <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+  <p>{{ post.excerpt }}</p>
+  {% if post.category %}<a class="categoria" href="{{ post.category.get_absolute_url }}">{{ post.category }}</a>{% endif %}
+</article>

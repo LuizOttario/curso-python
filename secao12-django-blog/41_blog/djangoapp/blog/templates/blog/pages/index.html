@@ -1,0 +1,12 @@
+{% extends 'global/base.html' %}
+
+{% block conteudo %}
+  <div class="grade">
+    {% for post in page_obj %}
+      {% include 'blog/partials/_cartao.html' %}
+    {% empty %}
+      <p>Nenhum post encontrado.</p>
+    {% endfor %}
+  </div>
+  {% include 'blog/partials/_pagination.html' %}
+{% endblock %}

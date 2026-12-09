@@ -1,0 +1,6 @@
+{% extends 'global/base.html' %}
+
+{% block conteudo %}
+  {# O HTML vem do editor do admin, onde só a equipe escreve. #}
+  <article class="texto">{{ page.content|safe }}</article>
+{% endblock %}
