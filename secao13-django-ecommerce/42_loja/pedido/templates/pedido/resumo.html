@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+  <section class="cartao">
+    <h2>Entrega</h2>
+    <p>
+      {{ user.get_full_name }} &middot; {{ user.email }}<br>
+      {{ perfil.endereco }}, {{ perfil.numero }} {{ perfil.complemento }}<br>
+      {{ perfil.bairro }}, {{ perfil.cidade }}/{{ perfil.estado }}, CEP {{ perfil.cep }}
+    </p>
+    <a href="{% url 'perfil:dados' %}">Alterar dados</a>
+  </section>
+  {% include 'parciais/tabela_itens.html' %}
+  <form method="post" action="{% url 'pedido:salvar' %}">
+    {% csrf_token %}
+    <button>Fechar pedido</button>
+  </form>
+{% endblock %}

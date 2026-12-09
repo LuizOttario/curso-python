@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+  {% if itens %}
+    {% include 'parciais/tabela_itens.html' with pode_remover=True %}
+    <p><a class="botao" href="{% url 'pedido:resumo' %}">Continuar</a></p>
+  {% else %}
+    <p>Seu carrinho está vazio. <a href="{% url 'produto:lista' %}">Ver produtos</a></p>
+  {% endif %}
+{% endblock %}

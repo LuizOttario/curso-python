@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load loja_filtros %}
+
+{% block conteudo %}
+  {% if page_obj %}
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Pedido</th><th>Itens</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for pedido in page_obj %}
+            <tr>
+              <td><a href="{% url 'pedido:detalhe' pedido.pk %}">{{ pedido }}</a></td>
+              <td>{{ pedido.quantidade_total }}</td>
+              <td>{{ pedido.total|preco }}</td>
+              <td>{{ pedido.get_status_display }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include 'parciais/paginacao.html' %}
+  {% else %}
+    <p>Você ainda não fez pedidos.</p>
+  {% endif %}
+{% endblock %}

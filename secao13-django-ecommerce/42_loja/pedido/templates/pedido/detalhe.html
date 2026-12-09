@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load loja_filtros %}
+
+{% block conteudo %}
+  <p>Status: <strong>{{ pedido.get_status_display }}</strong></p>
+  <div class="tabela">
+    <table>
+      <thead><tr><th>Produto</th><th>Preço</th><th>Quantidade</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        {% for item in pedido.itens.all %}
+          <tr>
+            <td>{{ item.produto }} {{ item.variacao }}</td>
+            <td>{% include 'parciais/preco.html' with normal=item.preco promocional=item.preco_promocional %}</td>
+            <td>{{ item.quantidade }}</td>
+            <td>{{ item.subtotal|preco }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot><tr><th colspan="2">Total</th><th>{{ pedido.quantidade_total }}</th><th>{{ pedido.total|preco }}</th></tr></tfoot>
+    </table>
+  </div>
+  {% if pedido.status == 'C' %}
+    <p><a class="botao" href="{% url 'pedido:pagar' pedido.pk %}">Pagar</a></p>
+  {% endif %}
+{% endblock %}

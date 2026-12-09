@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load loja_filtros %}
+
+{% block conteudo %}
+  <form class="cartao" method="post">
+    {% csrf_token %}
+    <p>Total: <strong>{{ pedido.total|preco }}</strong></p>
+    <p>Este é um pagamento de demonstração. Nenhuma cobrança será feita.</p>
+    <button>Simular pagamento</button>
+  </form>
+{% endblock %}
