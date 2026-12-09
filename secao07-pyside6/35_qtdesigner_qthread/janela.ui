@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>JanelaPrincipal</class>
+ <widget class="QMainWindow" name="JanelaPrincipal">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>420</width><height>180</height></rect>
+  </property>
+  <property name="windowTitle"><string>Qt Designer + QThread</string></property>
+  <widget class="QWidget" name="central">
+   <layout class="QVBoxLayout" name="layoutPrincipal">
+    <item>
+     <widget class="QLabel" name="rotulo">
+      <property name="text"><string>Quantos passos a tarefa deve ter?</string></property>
+      <property name="buddy"><cstring>campo</cstring></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLineEdit" name="campo">
+      <property name="text"><string>5</string></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="botao">
+      <property name="text"><string>Iniciar</string></property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
