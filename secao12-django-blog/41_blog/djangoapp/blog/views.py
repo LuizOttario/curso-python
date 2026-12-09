@@ -1,73 +1,97 @@
-"""Views do blog, em versão de funções."""
+"""Views do blog, baseadas em classes."""
+
+from typing import Any
 
 from django.contrib.auth import get_user_model
-from django.core.paginator import Paginator
 from django.db.models import Q, QuerySet
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404, redirect
+from django.views.generic import DetailView, ListView
 
 from .models import Category, Page, Post, Tag
 
-POSTS_POR_PAGINA = 9
+
+class PostListView(ListView):
+    """Todos os posts publicados; base das outras listas."""
+
+    template_name = 'blog/pages/index.html'
+    paginate_by = 9
+    page_title = 'Início'
+
+    def get_queryset(self) -> QuerySet[Post]:
+        return Post.objects.get_published()
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        return super().get_context_data(page_title=self.page_title, **kwargs)
 
 
-def _renderizar_posts(
-    request: HttpRequest, posts: QuerySet[Post], titulo: str
-) -> HttpResponse:
-    pagina = Paginator(posts, POSTS_POR_PAGINA).get_page(request.GET.get('page'))
-    contexto = {'page_obj': pagina, 'page_title': titulo}
-    return render(request, 'blog/pages/index.html', contexto)
-
-
-def index(request: HttpRequest) -> HttpResponse:
-    """Todos os posts publicados."""
-    return _renderizar_posts(request, Post.objects.get_published(), 'Início')
-
-
-def created_by(request: HttpRequest, author_id: int) -> HttpResponse:
+class CreatedByListView(PostListView):
     """Posts de um autor."""
-    autor = get_object_or_404(get_user_model(), pk=author_id)
-    posts = Post.objects.get_published().filter(created_by=autor)
-    nome = autor.get_full_name() or autor.username
-    return _renderizar_posts(request, posts, f'Posts de {nome}')
+
+    def get_queryset(self) -> QuerySet[Post]:
+        autor = get_object_or_404(get_user_model(), pk=self.kwargs['author_id'])
+        self.page_title = f'Posts de {autor.get_full_name() or autor.username}'
+        return super().get_queryset().filter(created_by=autor)
 
 
-def category(request: HttpRequest, slug: str) -> HttpResponse:
+class CategoryListView(PostListView):
     """Posts de uma categoria."""
-    categoria = get_object_or_404(Category, slug=slug)
-    posts = Post.objects.get_published().filter(category=categoria)
-    return _renderizar_posts(request, posts, f'Categoria {categoria.name}')
+
+    def get_queryset(self) -> QuerySet[Post]:
+        categoria = get_object_or_404(Category, slug=self.kwargs['slug'])
+        self.page_title = f'Categoria {categoria.name}'
+        return super().get_queryset().filter(category=categoria)
 
 
-def tag(request: HttpRequest, slug: str) -> HttpResponse:
+class TagListView(PostListView):
     """Posts de uma tag."""
-    etiqueta = get_object_or_404(Tag, slug=slug)
-    posts = Post.objects.get_published().filter(tags=etiqueta)
-    return _renderizar_posts(request, posts, f'Tag {etiqueta.name}')
+
+    def get_queryset(self) -> QuerySet[Post]:
+        tag = get_object_or_404(Tag, slug=self.kwargs['slug'])
+        self.page_title = f'Tag {tag.name}'
+        return super().get_queryset().filter(tags=tag)
 
 
-def search(request: HttpRequest) -> HttpResponse:
+class SearchListView(PostListView):
     """Busca no título, excerto e conteúdo."""
-    termo = request.GET.get('search', '').strip()
-    if not termo:
-        return redirect('blog:index')
-    posts = Post.objects.get_published().filter(
-        Q(title__icontains=termo)
-        | Q(excerpt__icontains=termo)
-        | Q(content__icontains=termo)
-    )
-    return _renderizar_posts(request, posts, f'Busca por "{termo[:30]}"')
+
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        self.termo = request.GET.get('search', '').strip()
+        if not self.termo:
+            return redirect('blog:index')
+        return super().get(request, *args, **kwargs)
+
+    def get_queryset(self) -> QuerySet[Post]:
+        self.page_title = f'Busca por "{self.termo[:30]}"'
+        return super().get_queryset().filter(
+            Q(title__icontains=self.termo)
+            | Q(excerpt__icontains=self.termo)
+            | Q(content__icontains=self.termo)
+        )
 
 
-def post(request: HttpRequest, slug: str) -> HttpResponse:
+class TituloDoObjetoMixin:
+    """Usa o título do objeto como título da página."""
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        return super().get_context_data(page_title=self.object.title, **kwargs)
+
+
+class PostDetailView(TituloDoObjetoMixin, DetailView):
     """Um post publicado."""
-    encontrado = get_object_or_404(Post.objects.get_published(), slug=slug)
-    contexto = {'post': encontrado, 'page_title': encontrado.title}
-    return render(request, 'blog/pages/post.html', contexto)
+
+    template_name = 'blog/pages/post.html'
+    context_object_name = 'post'
+
+    def get_queryset(self) -> QuerySet[Post]:
+        return Post.objects.get_published()
 
 
-def page(request: HttpRequest, slug: str) -> HttpResponse:
+class PageDetailView(TituloDoObjetoMixin, DetailView):
     """Uma página publicada."""
-    encontrada = get_object_or_404(Page, slug=slug, is_published=True)
-    contexto = {'page': encontrada, 'page_title': encontrada.title}
-    return render(request, 'blog/pages/page.html', contexto)
+
+    template_name = 'blog/pages/page.html'
+    context_object_name = 'page'
+
+    def get_queryset(self) -> QuerySet[Page]:
+        return Page.objects.filter(is_published=True)
