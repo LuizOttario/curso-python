@@ -1,0 +1,13 @@
+{% extends 'global/base.html' %}
+
+{% block conteudo %}
+  <h1>Blog</h1>
+  {% for post in posts %}
+    <article>
+      <h2><a href="{% url 'blog:post' post.id %}">{{ post.titulo }}</a></h2>
+      <p>{{ post.texto }}</p>
+    </article>
+  {% empty %}
+    <p>Nenhum post publicado.</p>
+  {% endfor %}
+{% endblock %}

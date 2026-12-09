@@ -1,0 +1,15 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }} | Site simples</title>
+  <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+  {% include 'parciais/cabecalho.html' %}
+  <main>
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

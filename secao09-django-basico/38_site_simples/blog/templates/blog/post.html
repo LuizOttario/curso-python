@@ -1,0 +1,9 @@
+{% extends 'global/base.html' %}
+
+{% block conteudo %}
+  <article>
+    <h1>{{ post.titulo }}</h1>
+    <p>{{ post.texto }}</p>
+  </article>
+  <a href="{% url 'blog:index' %}">Voltar para o blog</a>
+{% endblock %}
