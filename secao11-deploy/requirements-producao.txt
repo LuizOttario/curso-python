@@ -1,0 +1,3 @@
+-r ../secao10-django-agenda/39_agenda/requirements.txt
+gunicorn>=23
+psycopg[binary]>=3.2

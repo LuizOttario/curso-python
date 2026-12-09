@@ -1,0 +1,10 @@
+# /etc/systemd/system/agenda.socket
+[Unit]
+Description=Socket do Gunicorn da Agenda
+
+[Socket]
+ListenStream=/run/agenda.sock
+SocketUser=www-data
+
+[Install]
+WantedBy=sockets.target
