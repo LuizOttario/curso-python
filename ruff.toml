@@ -6,3 +6,7 @@ extend-exclude = ["ui_janela.py", "migrations"]
 select = ["E", "F", "B", "UP"]
 # Nestes exercícios o zip deve mesmo parar na menor lista.
 ignore = ["B905"]
+
+[lint.per-file-ignores]
+# O exercício pede Optional e TypeVar, no estilo do Python 3.10.
+"secao15-16-python310/*" = ["UP045", "UP047"]

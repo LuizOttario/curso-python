@@ -14,7 +14,7 @@ R = TypeVar('R')
 Precos = dict[str, float]
 
 
-def primeiro_duplicado(itens: Iterable[T]) -> Optional[T]:  # noqa: UP045
+def primeiro_duplicado(itens: Iterable[T]) -> Optional[T]:
     """Retorna o primeiro item que se repete (exercício 15)."""
     vistos: set[T] = set()
     for item in itens:
