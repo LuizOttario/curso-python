@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+  <form class="cartao formulario" method="post">
+    {% csrf_token %}
+    <fieldset>
+      <legend>Usuário</legend>
+      {{ form_usuario.as_div }}
+    </fieldset>
+    <fieldset>
+      <legend>Documento e endereço</legend>
+      {{ form_perfil.as_div }}
+    </fieldset>
+    <button>Salvar</button>
+  </form>
+{% endblock %}
