@@ -1,0 +1,20 @@
+# Dependências de todos os exercícios. Cada projeto Django também tem o seu arquivo.
+beautifulsoup4>=4.12
+cryptography>=43
+Django>=6.0,<7.0
+django-summernote>=0.8.20
+Faker>=30
+openpyxl>=3.1
+pillow>=11
+psycopg[binary]>=3.2
+PyMySQL>=1.1
+pypdf>=5
+PySide6-Essentials>=6.8
+python-dateutil>=2.9
+python-dotenv>=1.0
+requests>=2.32
+selenium>=4.25
+
+# Verificação do código
+mypy>=1.13
+ruff>=0.8
