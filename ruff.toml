@@ -1,0 +1,8 @@
+target-version = "py312"
+line-length = 88
+extend-exclude = ["ui_janela.py", "migrations"]
+
+[lint]
+select = ["E", "F", "B", "UP"]
+# Nestes exercícios o zip deve mesmo parar na menor lista.
+ignore = ["B905"]

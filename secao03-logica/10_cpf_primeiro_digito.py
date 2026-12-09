@@ -13,4 +13,5 @@ def calcular_primeiro_digito(nove_digitos: str) -> int:
 
 
 if __name__ == '__main__':
-    print(f'O primeiro dígito de {NOVE_DIGITOS} é {calcular_primeiro_digito(NOVE_DIGITOS)}')
+    digito = calcular_primeiro_digito(NOVE_DIGITOS)
+    print(f'O primeiro dígito de {NOVE_DIGITOS} é {digito}')
