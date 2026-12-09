@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Serra Acima: caminhadas guiadas em grupos pequenos pelas montanhas.">
+  <title>Serra Acima | Caminhadas guiadas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body id="topo">
+  <header class="menu">
+    <a class="logo" href="#topo">Serra Acima</a>
+    <button class="hamburguer" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="links" aria-label="Principal">
+      <a href="#vantagens">Vantagens</a>
+      <a href="#caminhadas">Caminhadas</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#precos">Preços</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Suba devagar.<br>Veja mais longe.</h1>
+        <p>Caminhadas guiadas em grupos pequenos, no ritmo de quem quer aproveitar a montanha.</p>
+        <a class="botao" href="#precos">Escolher uma caminhada</a>
+      </div>
+    </section>
+
+    <section id="vantagens" class="container">
+      <h2>Você só precisa caminhar</h2>
+      <div class="top3">
+        <article>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 40c0-9 5-14 12-14s12 5 12 14M29 28c8-2 14 4 14 12"/></svg>
+          <h3>Até oito pessoas</h3>
+          <p>Em grupo pequeno, o guia conhece o ritmo de cada um.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 18 14l8 14 5-8 13 20Z"/><path d="m14 22 4 4 4-5"/></svg>
+          <h3>Trilhas para todos</h3>
+          <p>Do primeiro passeio à travessia de três dias.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 18h20v24H14zM19 18v-5a5 5 0 0 1 10 0v5M14 28h20M9 24h5v12H9zM34 24h5v12h-5z"/></svg>
+          <h3>Equipamento incluso</h3>
+          <p>Bastões, lanterna e primeiros socorros vão com a gente.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="caminhadas" class="faixa">
+      <div class="container alternado">
+        <div>
+          <h2>Comece antes do sol</h2>
+          <p>Saímos às quatro da manhã e chegamos ao mirante quando o céu muda de cor. O café é servido lá em cima.</p>
+        </div>
+        <img src="imagens/manha.svg" alt="Serras verdes ao amanhecer" width="800" height="600" loading="lazy">
+        <img src="imagens/noite.svg" alt="Serras azuis sob o céu estrelado" width="800" height="600" loading="lazy">
+        <div>
+          <h2>Durma sob as estrelas</h2>
+          <p>Na travessia, o acampamento já está montado quando você chega. Barraca, jantar quente e nenhuma luz por perto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="container">
+      <h2>A mesma serra, seis humores</h2>
+      <div class="galeria">
+        <figure><img src="imagens/manha.svg" alt="Serra verde pela manhã" width="800" height="600" loading="lazy"><figcaption>Manhã</figcaption></figure>
+        <figure><img src="imagens/cerrado.svg" alt="Serra dourada no tempo seco" width="800" height="600" loading="lazy"><figcaption>Seca</figcaption></figure>
+        <figure><img src="imagens/neblina.svg" alt="Serra coberta de neblina" width="800" height="600" loading="lazy"><figcaption>Neblina</figcaption></figure>
+        <figure><img src="imagens/tarde.svg" alt="Serra vermelha ao pôr do sol" width="800" height="600" loading="lazy"><figcaption>Fim de tarde</figcaption></figure>
+        <figure><img src="imagens/inverno.svg" alt="Serra azulada no inverno" width="800" height="600" loading="lazy"><figcaption>Inverno</figcaption></figure>
+        <figure><img src="imagens/noite.svg" alt="Serra à noite, com lua e estrelas" width="800" height="600" loading="lazy"><figcaption>Noite</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="precos" class="faixa">
+      <div class="container">
+        <h2>Escolha o tamanho da subida</h2>
+        <div class="planos">
+          <article>
+            <h3>Passeio</h3>
+            <p class="valor">R$ 120</p>
+            <ul><li>Meio dia, 6 km</li><li>Nível fácil</li><li>Lanche na trilha</li></ul>
+            <a class="botao claro" href="#contato">Quero o passeio</a>
+          </article>
+          <article class="destaque">
+            <p class="selo">Mais escolhido</p>
+            <h3>Amanhecer</h3>
+            <p class="valor">R$ 220</p>
+            <ul><li>Um dia, 12 km</li><li>Nível médio</li><li>Café no mirante</li></ul>
+            <a class="botao" href="#contato">Quero o amanhecer</a>
+          </article>
+          <article>
+            <h3>Travessia</h3>
+            <p class="valor">R$ 890</p>
+            <ul><li>Três dias, 38 km</li><li>Nível difícil</li><li>Acampamento e refeições</li></ul>
+            <a class="botao claro" href="#contato">Quero a travessia</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="container">
+      <h2>Conte quando você quer ir</h2>
+      <form>
+        <p><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required></p>
+        <p><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></p>
+        <p class="largo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" required></textarea></p>
+        <p class="largo"><button class="botao">Enviar mensagem</button> <span class="retorno" role="status"></span></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Serra Acima é uma empresa fictícia, criada para um exercício.</p>
+  </footer>
+
+  <a class="voltar" href="#topo" aria-label="Voltar ao topo">↑</a>
+  <script src="script.js"></script>
+</body>
+</html>
