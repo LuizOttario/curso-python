@@ -1,0 +1,17 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }} | Agenda</title>
+  <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+  {% include 'parciais/cabecalho.html' %}
+  <main>
+    {% include 'parciais/mensagens.html' %}
+    <h1>{{ titulo }}</h1>
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

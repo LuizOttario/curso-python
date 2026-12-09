@@ -1,0 +1,12 @@
+{% extends 'global/base.html' %}
+
+{% block conteudo %}
+  <form class="cartao" method="post">
+    {% csrf_token %}
+    <p>Apagar <strong>{{ contact }}</strong>? Isso não pode ser desfeito.</p>
+    <p class="acoes">
+      <button class="perigo">Apagar</button>
+      <a class="botao" href="{% url 'contact:contact' contact.id %}">Cancelar</a>
+    </p>
+  </form>
+{% endblock %}

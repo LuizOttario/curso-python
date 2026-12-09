@@ -1,0 +1,20 @@
+<header>
+  <a class="logo" href="{% url 'contact:index' %}">Agenda</a>
+  <form class="busca" role="search" action="{% url 'contact:search' %}">
+    <input type="search" name="q" aria-label="Buscar contatos" placeholder="Nome, telefone ou e-mail" value="{{ request.GET.q }}">
+    <button>Buscar</button>
+  </form>
+  <nav aria-label="Principal">
+    {% if user.is_authenticated %}
+      <a href="{% url 'contact:create' %}">Novo contato</a>
+      <a href="{% url 'contact:user_update' %}">{{ user.first_name|default:user.username }}</a>
+      <form method="post" action="{% url 'contact:logout' %}">
+        {% csrf_token %}
+        <button class="link">Sair</button>
+      </form>
+    {% else %}
+      <a href="{% url 'contact:login' %}">Entrar</a>
+      <a href="{% url 'contact:register' %}">Cadastrar</a>
+    {% endif %}
+  </nav>
+</header>

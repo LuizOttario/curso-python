@@ -1,0 +1,25 @@
+{% extends 'global/base.html' %}
+
+{% block conteudo %}
+  {% if page_obj %}
+    <div class="tabela">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Telefone</th><th>E-mail</th></tr>
+        </thead>
+        <tbody>
+          {% for contact in page_obj %}
+            <tr>
+              <td><a href="{% url 'contact:contact' contact.id %}">{{ contact }}</a></td>
+              <td>{{ contact.phone }}</td>
+              <td>{{ contact.email|default:"-" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include 'parciais/paginacao.html' %}
+  {% else %}
+    <p>Nenhum contato encontrado.</p>
+  {% endif %}
+{% endblock %}

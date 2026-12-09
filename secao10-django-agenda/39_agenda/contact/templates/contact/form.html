@@ -1,0 +1,9 @@
+{% extends 'global/base.html' %}
+
+{% block conteudo %}
+  <form class="cartao" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button>Enviar</button>
+  </form>
+{% endblock %}

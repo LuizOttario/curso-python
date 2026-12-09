@@ -1,0 +1,23 @@
+{% extends 'global/base.html' %}
+
+{% block conteudo %}
+  <article class="cartao">
+    {% if contact.picture %}
+      <img src="{{ contact.picture.url }}" alt="Foto de {{ contact }}" width="200">
+    {% endif %}
+    <dl>
+      <dt>Telefone</dt><dd>{{ contact.phone }}</dd>
+      <dt>E-mail</dt><dd>{{ contact.email|default:"-" }}</dd>
+      <dt>Categoria</dt><dd>{{ contact.category|default:"-" }}</dd>
+      <dt>Criado em</dt><dd>{{ contact.created_date }}</dd>
+      <dt>Dono</dt><dd>{{ contact.owner.first_name|default:"-" }}</dd>
+    </dl>
+    {{ contact.description|linebreaks }}
+    {% if contact.owner == user %}
+      <p class="acoes">
+        <a class="botao" href="{% url 'contact:update' contact.id %}">Editar</a>
+        <a class="botao perigo" href="{% url 'contact:delete' contact.id %}">Apagar</a>
+      </p>
+    {% endif %}
+  </article>
+{% endblock %}

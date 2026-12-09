@@ -1,0 +1,85 @@
+:root {
+  --primaria: #0b69a3;
+  --perigo: #ba2525;
+  --texto: #1f2933;
+  --borda: #cbd2d9;
+  --fundo: #f5f7fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--texto);
+  background: var(--fundo);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: #243b53;
+}
+
+header a, header .link { color: #fff; }
+.logo { font-size: 1.3rem; font-weight: 700; text-decoration: none; }
+.busca { display: flex; flex: 1; max-width: 26rem; gap: .5rem; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+
+main { max-width: 56rem; margin: 0 auto; padding: 1rem; }
+main a { color: var(--primaria); }
+
+.cartao, .tabela {
+  padding: 1.5rem;
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.cartao img { max-width: 100%; border-radius: 8px; }
+form.cartao > div { margin-bottom: 1rem; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .6rem; text-align: left; border-bottom: 1px solid var(--borda); }
+
+dt { font-weight: 700; }
+dd { margin: 0 0 .5rem; }
+
+label { display: block; font-weight: 600; }
+
+input:not([type=checkbox]), select, textarea {
+  width: 100%;
+  padding: .6rem;
+  font: inherit;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+
+button, .botao {
+  display: inline-block;
+  padding: .6rem 1.2rem;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--primaria);
+  border: 0;
+  border-radius: 6px;
+}
+
+main .botao { color: #fff; }
+.perigo { background: var(--perigo); }
+.link { padding: 0; text-decoration: underline; background: none; }
+.acoes { display: flex; gap: 1rem; }
+.paginacao { justify-content: center; margin-top: 1rem; }
+
+.errorlist { margin: .2rem 0; padding: 0; color: var(--perigo); list-style: none; }
+.helptext { font-size: .875rem; color: #52606d; }
+
+.mensagem { padding: .7rem 1rem; background: #d9e8f5; border-radius: 6px; }
+.mensagem.success { background: #d3f2df; }
+.mensagem.error { background: #fbdada; }
