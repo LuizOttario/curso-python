@@ -8,7 +8,7 @@ Minhas soluções para os 50 exercícios e projetos do *Curso de Python 3 do bá
 - [Blog](secao12-django-blog/41_blog/): Django, PostgreSQL e Docker, com editor de texto no admin
 - [Agenda](secao10-django-agenda/39_agenda/): contatos com busca, foto e controle de acesso
 - [Calculadora](secao07-pyside6/34_calculadora/): aplicativo de desktop com PySide6
-- [Landing page](secao21-landing-page/49_landing_page/): página responsiva em HTML, CSS e JavaScript
+- [Landing page](secao21-landing-page/49_landing_page/): página responsiva em HTML, CSS e JavaScript ([ver no ar](https://luizottario.github.io/curso-python/secao21-landing-page/49_landing_page/))
 
 ## Tecnologias
 

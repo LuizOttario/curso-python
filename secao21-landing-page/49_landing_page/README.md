@@ -2,6 +2,8 @@
 
 Página de uma empresa fictícia de caminhadas, feita com HTML, CSS e um pouco de JavaScript.
 
+**Ver no ar:** https://luizottario.github.io/curso-python/secao21-landing-page/49_landing_page/
+
 ## O que tem
 
 - menu fixo com rolagem suave e versão para celular
