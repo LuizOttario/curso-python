@@ -47,7 +47,7 @@ a { color: var(--primaria); }
 button { padding: .35rem 1rem; color: #fff; cursor: pointer; background: var(--primaria); border: 0; border-radius: 6px; }
 
 /* Conteúdo */
-main { flex: 1; padding-block: 2.5rem; }
+main.container { flex: 1; padding-block: 2.5rem; }
 h1 { margin-bottom: 1.5rem; line-height: 1.2; }
 
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1.75rem; }
