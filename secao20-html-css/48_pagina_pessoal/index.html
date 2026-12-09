@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Página pessoal de Luiz: projetos e estudos em Python.">
+  <title>Luiz | Estudos em Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <a class="logo" href="#conteudo">Luiz</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#estudos">Estudos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section id="sobre">
+      <div>
+        <h1>Oi, eu sou o Luiz.</h1>
+        <p>Estudo Python e desenvolvimento web. Aqui estão os projetos que fiz durante o curso.</p>
+        <p><a class="botao" href="https://github.com/LuizOttario">Ver meu GitHub</a></p>
+      </div>
+      <img src="ilustracao.svg" alt="Ilustração de um terminal com um programa em Python" width="320" height="240">
+    </section>
+
+    <section id="projetos">
+      <h2>Projetos</h2>
+      <div class="grade">
+        <article>
+          <h3>Agenda</h3>
+          <p>Contatos com busca, foto e controle de acesso, em Django.</p>
+        </article>
+        <article>
+          <h3>Blog</h3>
+          <p>Blog com editor de texto no admin, em Django e Docker.</p>
+        </article>
+        <article>
+          <h3>Loja virtual</h3>
+          <p>Catálogo, carrinho e pedidos com controle de estoque.</p>
+        </article>
+        <article>
+          <h3>Calculadora</h3>
+          <p>Aplicativo de desktop com PySide6 e suporte a teclado.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="estudos">
+      <h2>Estudos</h2>
+      <div class="rolagem">
+        <table>
+          <caption>O que estudei em cada área</caption>
+          <thead>
+            <tr><th scope="col">Área</th><th scope="col">Tecnologias</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Linguagem</th><td>Python, POO, testes</td></tr>
+            <tr><th scope="row">Web</th><td>Django, HTML, CSS</td></tr>
+            <tr><th scope="row">Dados</th><td>MySQL, SQLite, PostgreSQL</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Próximos passos</h3>
+      <ol>
+        <li>APIs com Django REST Framework</li>
+        <li>Integração contínua</li>
+        <li>Análise de dados</li>
+      </ol>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <form onsubmit="alert('Este formulário é uma demonstração.'); return false">
+        <p>
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+        </p>
+        <p>
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </p>
+        <p>
+          <label for="assunto">Assunto</label>
+          <select id="assunto" name="assunto" required>
+            <option value="">Escolha</option>
+            <option>Projeto</option>
+            <option>Vaga</option>
+            <option>Outro</option>
+          </select>
+        </p>
+        <fieldset>
+          <legend>Como prefere a resposta?</legend>
+          <label><input type="radio" name="resposta" value="email" checked> E-mail</label>
+          <label><input type="radio" name="resposta" value="telefone"> Telefone</label>
+        </fieldset>
+        <p>
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+        </p>
+        <p>
+          <label><input type="checkbox" name="copia"> Quero receber uma cópia</label>
+        </p>
+        <button>Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Feito com HTML e CSS.</p>
+  </footer>
+</body>
+</html>
